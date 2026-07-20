@@ -1,4 +1,4 @@
-# tf-mod-aws-resource-explorer — SCOPE
+# terraform-aws-resource-explorer — SCOPE
 
 Composite module for a secure-by-default AWS Resource Explorer index plus its
 optional search views. It owns a single per-Region index (`LOCAL` or
@@ -28,7 +28,7 @@ or manage:
   APIs at runtime — referenced by ARN only, never created here
 - **AWS Organizations** structure (organization, OU, delegated administrator)
   needed for a `scope` value that targets an OU or organization ARN, or for an
-  organization-wide aggregator — consumed by reference (`tf-mod-aws-organizations`,
+  organization-wide aggregator — consumed by reference (`terraform-aws-organizations`,
   Phase 7); this module does not enable Resource Explorer's organization
   integration
 - **The Resource Explorer service-linked role**, `AWSServiceRoleForResourceExplorer`,
@@ -39,7 +39,7 @@ or manage:
 
 | Input | Type | Source module |
 |---|---|---|
-| `views[*].scope` | `string` (root account/OU/organization ARN) | `tf-mod-aws-organizations` (Phase 7), when scoping a view beyond the current account |
+| `views[*].scope` | `string` (root account/OU/organization ARN) | `terraform-aws-organizations` (Phase 7), when scoping a view beyond the current account |
 
 > **Effectively a foundation/observability module** — Resource Explorer
 > consumes no infrastructure identifiers (no `vpc_id`, no `kms_key_arn`); it
@@ -122,7 +122,7 @@ Least-privilege actions the Terraform identity needs:
   on every view (mirroring the AWS provider's own documented example).
 - **Only one aggregator index per account, full stop.** This is an
   account-wide constraint, not scoped to this module's state — a second
-  `tf-mod-aws-resource-explorer` call elsewhere in the account (or another
+  `terraform-aws-resource-explorer` call elsewhere in the account (or another
   Terraform root entirely) targeting a different Region with `type = "AGGREGATOR"`
   will fail at apply even though `terraform plan` shows no local conflict.
 - **`included_property` only supports `"tags"` today.** The provider schema
@@ -164,6 +164,6 @@ Least-privilege actions the Terraform identity needs:
 - Organizations-wide aggregation is deliberately **out of scope**: enabling
   Resource Explorer's AWS Organizations integration (delegated administrator,
   automatic member-account indexing) is an Organizations-layer decision
-  (`tf-mod-aws-organizations`, Phase 7), not a per-Region index concern. This
+  (`terraform-aws-organizations`, Phase 7), not a per-Region index concern. This
   module only accepts an org/OU ARN as a view `scope` once that integration
   already exists.

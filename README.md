@@ -37,10 +37,10 @@ Whether it's a star, a professional connection, or a coffee, every gesture helps
 
 ```mermaid
 flowchart LR
- ORG["tf-mod-aws-organizations<br/>(Phase 7 — org/OU ARNs)"] -. "views[*].scope".-> RE
- RE["tf-mod-aws-resource-explorer"]:::current -->|arn| IAMPOL["Caller IAM policies<br/>scoping resource-explorer-2:*"]
+ ORG["terraform-aws-organizations<br/>(Phase 7 — org/OU ARNs)"] -. "views[*].scope".-> RE
+ RE["terraform-aws-resource-explorer"]:::current -->|arn| IAMPOL["Caller IAM policies<br/>scoping resource-explorer-2:*"]
  RE -->|views map: id / arn| DASH["Governance & audit tooling<br/>(saved searches, dashboards)"]
- RGRP["tf-mod-aws-resource-groups<br/>(Phase 8 sibling)"] -.-> RE
+ RGRP["terraform-aws-resource-groups<br/>(Phase 8 sibling)"] -.-> RE
 
  classDef current fill:#FF9900,color:#fff
 ```
@@ -102,7 +102,7 @@ No `iam:PassRole` is needed — Resource Explorer has no execution-role concept.
 ## 📁 Module Structure
 
 ```
-tf-mod-aws-resource-explorer/
+terraform-aws-resource-explorer/
 ├── providers.tf # terraform + required_providers (aws >= 6.0, < 7.0); no provider {} block
 ├── variables.tf # type, views (map(object)), tags, timeouts
 ├── main.tf # aws_resourceexplorer2_index.this + aws_resourceexplorer2_view.this (for_each)
@@ -117,7 +117,7 @@ tf-mod-aws-resource-explorer/
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -143,7 +143,7 @@ module "resource_explorer" {
 
 | Input | Type | Source module |
 |---|---|---|
-| `views[*].scope` | `string` (root account/OU/organization ARN) | `tf-mod-aws-organizations` (Phase 7), when scoping a view beyond the current account |
+| `views[*].scope` | `string` (root account/OU/organization ARN) | `terraform-aws-organizations` (Phase 7), when scoping a view beyond the current account |
 
 ### Emits
 
@@ -163,7 +163,7 @@ module "resource_explorer" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 }
@@ -174,7 +174,7 @@ module "resource_explorer" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -191,7 +191,7 @@ module "resource_explorer" {
 
 ```hcl
 module "resource_explorer_aggregator" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   # Only one AGGREGATOR index may exist across the whole account — this module
   # call should be the single, deliberate exception, typically in the region
@@ -216,7 +216,7 @@ module "resource_explorer_aggregator" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -243,7 +243,7 @@ module "resource_explorer" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -271,7 +271,7 @@ module "resource_explorer" {
 # }
 
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -305,7 +305,7 @@ module "resource_explorer" {
 # at plan time by this module's validation:
 
 module "resource_explorer_invalid" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -317,7 +317,7 @@ module "resource_explorer_invalid" {
 
 # The supported opt-in is exactly one view with default_view = true:
 module "resource_explorer_valid" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -333,7 +333,7 @@ module "resource_explorer_valid" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "AGGREGATOR"
 
@@ -359,14 +359,14 @@ locals {
 }
 
 module "resource_explorer_use1" {
-  source    = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source    = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
   providers = { aws = aws.use1 }
   type      = "AGGREGATOR"
   views     = { default = { default_view = true } }
 }
 
 module "resource_explorer_usw2" {
-  source    = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source    = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
   providers = { aws = aws.usw2 }
   type      = "LOCAL"
   views     = { default = { default_view = true } }
@@ -381,7 +381,7 @@ module "resource_explorer_usw2" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "LOCAL"
 
@@ -397,7 +397,7 @@ module "resource_explorer" {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "AGGREGATOR"
 
@@ -432,7 +432,7 @@ import {
 
 ```hcl
 module "resource_explorer" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-resource-explorer?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-resource-explorer?ref=v1.0.0"
 
   type = "AGGREGATOR"
 
@@ -455,7 +455,7 @@ module "resource_explorer" {
 }
 
 module "resource_explorer_readonly_policy" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-iam-policy?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-iam-policy?ref=v1.0.0"
 
   name = "resource-explorer-readonly"
 
@@ -538,7 +538,7 @@ No output in this module is `sensitive` — Resource Explorer indexes ARNs/types
 ## 🚀 Runbook
 
 ```powershell
-cd C:\GitHubCode\newawsmodules\tf-mod-aws-resource-explorer
+cd C:\GitHubCode\newawsmodules\terraform-aws-resource-explorer
 terraform init -backend=false
 terraform validate
 terraform fmt -check
@@ -560,7 +560,7 @@ terraform output
 
 - `terraform init -backend=false && terraform validate && terraform fmt -check` — the offline structural gate; passes with zero errors (one expected provider deprecation warning on the index `id` attribute).
 - Recommended live smoke test (non-production account, least-privilege role): apply with `type = "LOCAL"` and one `default_view = true` view, confirm `aws resourceexplorer2 get-index` shows `State = ACTIVE`, then destroy.
-- `pwsh C:\GitHubCode\Scripts\validate_all_modules.ps1` runs the shared `tflint` + `checkov` pass across every `tf-mod-aws-*` module including this one.
+- `pwsh C:\GitHubCode\Scripts\validate_all_modules.ps1` runs the shared `tflint` + `checkov` pass across every `terraform-aws-*` module including this one.
 
 ---
 
